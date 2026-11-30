@@ -20,10 +20,9 @@ public class RuleEntity {
     @Column(name = "product_text", nullable = false, columnDefinition = "text")
     private String productText;
 
-    @Column(name = "rule_json", nullable = false, columnDefinition = "jsonb")
+    @Column(name = "rule_json", nullable = false, columnDefinition = "text")
     private String ruleJson;
 
-    // Конструкторы
     public RuleEntity() {}
 
     public RuleEntity(UUID id, String productName, UUID productId, String productText, String ruleJson) {
@@ -34,7 +33,6 @@ public class RuleEntity {
         this.ruleJson = ruleJson;
     }
 
-    // Геттеры и сеттеры
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
 
