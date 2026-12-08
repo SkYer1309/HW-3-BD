@@ -14,7 +14,7 @@ import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 
 import java.util.List;
 
-// @Component
+ @Component
 public class TelegramBot extends TelegramLongPollingBot {
 
     private final RecommendationService recommendationService;
