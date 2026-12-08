@@ -89,6 +89,13 @@
                 <configuration>
                     <mainClass>com.starbank.recommendationservice.RecommendationServiceApplication</mainClass>
                 </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>build-info</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
