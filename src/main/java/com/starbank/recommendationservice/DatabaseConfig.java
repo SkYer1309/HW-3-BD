@@ -16,7 +16,7 @@ public class DatabaseConfig {
     @Bean(name = "defaultDataSource")
     public DataSource defaultDataSource() {
         HikariDataSource dataSource = new HikariDataSource();
-        dataSource.setJdbcUrl("jdbc:h2:file:D:/Java/HW-3-BD/transaction;ACCESS_MODE_DATA=r");
+        dataSource.setJdbcUrl("jdbc:h2:file:./data/transaction");
         dataSource.setDriverClassName("org.h2.Driver");
         dataSource.setUsername("sa");
         dataSource.setPassword("");
@@ -26,10 +26,10 @@ public class DatabaseConfig {
     @Bean(name = "rulesDataSource")
     public DataSource rulesDataSource() {
         HikariDataSource dataSource = new HikariDataSource();
-        dataSource.setJdbcUrl("jdbc:postgresql://localhost:5432/rules_db");
+        dataSource.setJdbcUrl("jdbc:postgresql://localhost:5433/rules_db");
         dataSource.setDriverClassName("org.postgresql.Driver");
         dataSource.setUsername("postgres");
-        dataSource.setPassword("postgres");
+        dataSource.setPassword("kenterwil130984");
         return dataSource;
     }
 

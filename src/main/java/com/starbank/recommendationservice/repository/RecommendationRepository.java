@@ -65,4 +65,17 @@ public class RecommendationRepository {
                 rs.getString("last_name")
         ), username);
     }
+    /**
+     * Поиск по username ИЛИ имени/фамилии (частичное совпадение)
+     */
+    public List<UserInfo> findUsersByNameOrUsername(String query) {
+        String sql = "SELECT id, first_name, last_name FROM users " +
+                "WHERE username = ? OR first_name LIKE ? OR last_name LIKE ?";
+        String pattern = "%" + query + "%";
+        return jdbcTemplate.query(sql, (ResultSet rs, int rowNum) -> new UserInfo(
+                UUID.fromString(rs.getString("id")),
+                rs.getString("first_name"),
+                rs.getString("last_name")
+        ), query, pattern, pattern);
+    }
 }

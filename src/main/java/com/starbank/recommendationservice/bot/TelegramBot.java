@@ -14,7 +14,7 @@ import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 
 import java.util.List;
 
- @Component
+@Component
 public class TelegramBot extends TelegramLongPollingBot {
 
     private final RecommendationService recommendationService;
@@ -65,7 +65,7 @@ public class TelegramBot extends TelegramLongPollingBot {
 
     private void handleRecommendCommand(long chatId, String username) {
         try {
-            List<UserInfo> users = recommendationRepository.findUsersByName(username);
+            List<UserInfo> users = recommendationRepository.findUsersByNameOrUsername(username);
 
             if (users.size() != 1) {
                 sendMessage(chatId, "Пользователь не найден");

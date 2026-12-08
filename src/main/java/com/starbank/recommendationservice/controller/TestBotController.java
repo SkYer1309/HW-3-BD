@@ -69,7 +69,7 @@ public class TestBotController {
 
     @GetMapping("/recommend-by-username/{username}")
     public ResponseEntity<Map<String, Object>> testRecommendByUsername(@PathVariable String username) {
-        List<UserInfo> users = recommendationRepository.findUsersByUsername(username);
+        List<UserInfo> users = recommendationRepository.findUsersByNameOrUsername(username);
 
         if (users.size() != 1) {
             return ResponseEntity.ok(Map.of(
