@@ -8,11 +8,19 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.UUID;
-
+/**
+ * REST-контроллер для получения рекомендаций.
+ * Обрабатывает HTTP-запросы к /recommendation/{userId}.
+ */
 @RestController
 public class RecommendationController {
     private final RecommendationService service;
-
+    /**
+     * Возвращает персонализированные рекомендации для пользователя.
+     *
+     * @param userId идентификатор пользователя в пути запроса
+     * @return ResponseEntity с объектом UserRecommendationResponse
+     */
     public RecommendationController(RecommendationService service) {
         this.service = service;
     }

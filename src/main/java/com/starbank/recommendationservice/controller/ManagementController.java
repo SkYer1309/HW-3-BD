@@ -9,7 +9,10 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
-
+/**
+ * REST-контроллер для управления приложением.
+ * Предоставляет endpoints для сброса кеша и получения информации о сервисе.
+ */
 @RestController
 @RequestMapping("/management")
 public class ManagementController {
@@ -21,7 +24,12 @@ public class ManagementController {
         this.cacheManager = cacheManager;
         this.buildProperties = buildProperties;
     }
-
+    /**
+     * Сбрасывает все кеши приложения.
+     * Вызывается внешней системой мониторинга.
+     *
+     * @return ResponseEntity с кодом 200 OK
+     */
     @PostMapping("/clear-caches")
     public ResponseEntity<Void> clearCaches() {
         cacheManager.getCacheNames().forEach(cacheName -> {
@@ -32,7 +40,11 @@ public class ManagementController {
         });
         return ResponseEntity.ok().build();
     }
-
+    /**
+     * Возвращает информацию о сервисе (имя и версия из pom.xml).
+     *
+     * @return ResponseEntity с Map, содержащим name и version
+     */
     @GetMapping("/info")
     public ResponseEntity<Map<String, String>> getInfo() {
         return ResponseEntity.ok(Map.of(

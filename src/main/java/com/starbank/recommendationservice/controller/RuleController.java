@@ -16,7 +16,10 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.*;
 import java.util.stream.Collectors;
-
+/**
+ * REST-контроллер для управления динамическими правилами рекомендаций.
+ * Предоставляет CRUD-операции и статистику срабатываний.
+ */
 @RestController
 @RequestMapping("/rule")
 public class RuleController {
@@ -30,7 +33,13 @@ public class RuleController {
         this.ruleStatsRepository = ruleStatsRepository;
         this.objectMapper = objectMapper;
     }
-
+    /**
+     * Создаёт новое динамическое правило.
+     *
+     * @param ruleDto объект правила с продуктом и условием
+     * @return ResponseEntity с созданным правилом
+     * @throws JsonProcessingException если не удалось сериализовать правило
+     */
     @PostMapping
     @CacheEvict(value = "recommendations", allEntries = true)
     @Transactional(transactionManager = "rulesTransactionManager")
@@ -53,7 +62,12 @@ public class RuleController {
 
         return ResponseEntity.ok(response);
     }
-
+    /**
+     * Возвращает список всех динамических правил.
+     *
+     * @return ResponseEntity с Map, содержащим список RuleDto в поле "data"
+     * @throws JsonProcessingException если не удалось распарсить JSON правил
+     */
     @GetMapping
     public ResponseEntity<Map<String, Object>> getAllRules() throws JsonProcessingException {
         List<RuleDto> rules = ruleRepository.findAll().stream()
@@ -78,7 +92,13 @@ public class RuleController {
 
         return ResponseEntity.ok(Map.of("data", rules));
     }
-
+    /**
+     * Удаляет правило по ID.
+     * При удалении каскадно удаляется статистика срабатываний.
+     *
+     * @param id идентификатор правила
+     * @return ResponseEntity с кодом 204 No Content
+     */
     @DeleteMapping("/{id}")
     @CacheEvict(value = "recommendations", allEntries = true)
     @Transactional(transactionManager = "rulesTransactionManager")
@@ -88,7 +108,12 @@ public class RuleController {
         ruleRepository.deleteById(id);
         return ResponseEntity.noContent().build();
     }
-
+    /**
+     * Возвращает статистику срабатываний всех правил.
+     * Включает правила с count=0.
+     *
+     * @return ResponseEntity со списком RuleStatsDto
+     */
     @GetMapping("/stats")
     public ResponseEntity<Map<String, Object>> getRuleStats() {
         List<Object[]> results = ruleStatsRepository.findAllWithStats();

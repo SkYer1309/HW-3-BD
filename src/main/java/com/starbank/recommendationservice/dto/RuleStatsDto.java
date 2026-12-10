@@ -1,7 +1,10 @@
 package com.starbank.recommendationservice.dto;
 
 import java.util.UUID;
-
+/**
+ * DTO для передачи статистики срабатываний правила.
+ * Содержит rule_id и count.
+ */
 public class RuleStatsDto {
     private UUID rule_id;
     private long count;

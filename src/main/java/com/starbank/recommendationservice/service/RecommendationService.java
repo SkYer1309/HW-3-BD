@@ -19,7 +19,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 import java.util.stream.Collectors;
-
+/**
+ * Сервис для получения персонализированных рекомендаций.
+ * Анализирует транзакции пользователя и применяет статические и динамические правила.
+ */
 @Service
 public class RecommendationService {
 
@@ -45,7 +48,21 @@ public class RecommendationService {
                         e -> e
                 ));
     }
-
+    /**
+     * Получает персонализированные рекомендации для пользователя.
+     *
+     * Алгоритм:
+     * 1. Загружает метрики пользователя из H2
+     * 2. Загружает динамические правила из PostgreSQL
+     * 3. Оценивает каждое правило через RuleEvaluator
+     * 4. Инкрементирует счётчик сработавших правил
+     * 5. Добавляет статические правила (TopSaving, Invest500)
+     * 6. Возвращает объединённый список рекомендаций
+     *
+     * @param userId идентификатор пользователя (UUID)
+     * @return объект UserRecommendationResponse с списком рекомендаций
+     * @throws IllegalArgumentException если пользователь не найден
+     */
     @Cacheable(value = "recommendations", key = "#userId")
     @Transactional
     public UserRecommendationResponse getRecommendations(UUID userId) {

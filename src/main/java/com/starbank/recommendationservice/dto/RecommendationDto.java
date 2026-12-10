@@ -1,7 +1,10 @@
 package com.starbank.recommendationservice.dto;
 
 import java.util.UUID;
-
+/**
+ * DTO для передачи данных рекомендации.
+ * Содержит id, name и text продукта.
+ */
 public class RecommendationDto {
     private UUID id;
     private String name;
