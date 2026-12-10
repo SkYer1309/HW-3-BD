@@ -14,6 +14,10 @@ import org.telegram.telegrambots.meta.exceptions.TelegramApiException;
 
 import java.util.List;
 
+/**
+ * Telegram-бот для получения рекомендаций.
+ * Обрабатывает команды /start и /recommend.
+ */
 @Component
 public class TelegramBot extends TelegramLongPollingBot {
 
@@ -37,6 +41,11 @@ public class TelegramBot extends TelegramLongPollingBot {
         return botUsername;
     }
 
+    /**
+     * Обрабатывает входящие обновления от Telegram.
+     *
+     * @param update объект обновления от Telegram API
+     */
     @Override
     public void onUpdateReceived(Update update) {
         if (update.hasMessage() && update.getMessage().hasText()) {

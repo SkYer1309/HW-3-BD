@@ -7,7 +7,10 @@ import org.springframework.stereotype.Repository;
 import java.sql.ResultSet;
 import java.util.List;
 import java.util.UUID;
-
+/**
+ * Репозиторий для работы с базой данных H2.
+ * Содержит методы для получения метрик пользователей и поиска по имени/username.
+ */
 @Repository
 public class RecommendationRepository {
 

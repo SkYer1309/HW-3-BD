@@ -10,7 +10,7 @@ import org.springframework.cache.annotation.EnableCaching;
         DataSourceAutoConfiguration.class,
         DataSourceTransactionManagerAutoConfiguration.class
 })
-@EnableCaching  // ← ДОБАВИТЬ
+@EnableCaching
 public class RecommendationServiceApplication {
     public static void main(String[] args) {
         SpringApplication.run(RecommendationServiceApplication.class, args);

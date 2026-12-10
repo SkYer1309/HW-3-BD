@@ -48,6 +48,21 @@ public class RecommendationService {
 
     @Cacheable(value = "recommendations", key = "#userId")
     @Transactional
+/**
+ * Получает персонализированные рекомендации для пользователя.
+ *
+ * Алгоритм:
+ * 1. Загружает метрики пользователя из H2
+ * 2. Загружает динамические правила из PostgreSQL
+ * 3. Оценивает каждое правило через RuleEvaluator
+ * 4. Инкрементирует счётчик сработавших правил
+ * 5. Добавляет статические правила (TopSaving, Invest500)
+ * 6. Возвращает объединённый список рекомендаций
+ *
+ * @param userId идентификатор пользователя (UUID)
+ * @return объект UserRecommendationResponse с списком рекомендаций
+ * @throws IllegalArgumentException если пользователь не найден
+ */
     public UserRecommendationResponse getRecommendations(UUID userId) {
         UserMetrics metrics = recommendationRepository.getUserMetrics(userId);
         List<RecommendationDto> recommendations = new ArrayList<>();
@@ -63,7 +78,9 @@ public class RecommendationService {
             }
         }
 
-        // Проверяем динамические правила
+        // Проверяем динамические правила из PostgreSQL
+        // Для каждого правила парсим условие из ruleJson и оцениваем через RuleEvaluator
+        // Если правило сработало — инкрементируем счётчик и добавляем рекомендацию
         List<RuleEntity> dynamicRules = ruleRepository.findAll();
         for (RuleEntity ruleEntity : dynamicRules) {
             try {

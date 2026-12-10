@@ -6,7 +6,7 @@ public class Invest500Rule implements RecommendationRule {
 
     @Override
     public boolean checkRule(UserMetrics metrics) {
-        // У пользователя есть инвестиционный продукт И сумма депозита > 500
+
         return metrics.hasInvest() && metrics.sumDebitDeposit() > 500;
     }
 }

@@ -8,7 +8,15 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.jdbc.core.JdbcTemplate;
 
 import javax.sql.DataSource;
-
+/**
+ * Конфигурация источников данных.
+ *
+ * defaultDataSource — H2 база для транзакций и пользователей (только чтение).
+ * rulesDataSource — PostgreSQL для динамических правил и статистики.
+ *
+ * Важно: порт PostgreSQL может отличаться (5432 или 5433).
+ * Проверить через: SHOW port; в pgAdmin.
+ */
 @Configuration
 public class DatabaseConfig {
 
