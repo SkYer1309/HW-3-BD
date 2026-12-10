@@ -6,12 +6,16 @@ import com.starbank.recommendationservice.dto.RecommendationDto;
 import com.starbank.recommendationservice.dto.RuleQueryDto;
 import com.starbank.recommendationservice.dto.UserRecommendationResponse;
 import com.starbank.recommendationservice.entity.RuleEntity;
+import com.starbank.recommendationservice.entity.RuleStats;
 import com.starbank.recommendationservice.repository.RecommendationRepository;
 import com.starbank.recommendationservice.repository.UserMetrics;
 import com.starbank.recommendationservice.rule.RecommendationRuleSet;
 import com.starbank.recommendationservice.rule.RuleEvaluator;
 import com.starbank.recommendationservice.rule.repository.RuleRepository;
+import com.starbank.recommendationservice.rule.repository.RuleStatsRepository;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -21,16 +25,19 @@ public class RecommendationService {
 
     private final RecommendationRepository recommendationRepository;
     private final RuleRepository ruleRepository;
+    private final RuleStatsRepository ruleStatsRepository;
     private final Map<String, RuleEvaluator> ruleEvaluators;
     private final ObjectMapper objectMapper;
 
     public RecommendationService(
             RecommendationRepository recommendationRepository,
             RuleRepository ruleRepository,
+            RuleStatsRepository ruleStatsRepository,
             List<RuleEvaluator> evaluators,
             ObjectMapper objectMapper) {
         this.recommendationRepository = recommendationRepository;
         this.ruleRepository = ruleRepository;
+        this.ruleStatsRepository = ruleStatsRepository;
         this.objectMapper = objectMapper;
         this.ruleEvaluators = evaluators.stream()
                 .collect(Collectors.toMap(
@@ -39,6 +46,8 @@ public class RecommendationService {
                 ));
     }
 
+    @Cacheable(value = "recommendations", key = "#userId")
+    @Transactional
     public UserRecommendationResponse getRecommendations(UUID userId) {
         UserMetrics metrics = recommendationRepository.getUserMetrics(userId);
         List<RecommendationDto> recommendations = new ArrayList<>();
@@ -75,6 +84,9 @@ public class RecommendationService {
                             ruleEntity.getProductName(),
                             ruleEntity.getProductText()
                     ));
+
+                    // Инкрементируем счётчик срабатывания правила
+                    incrementRuleStats(ruleEntity.getId());
                 }
             } catch (Exception e) {
                 System.err.println("Error evaluating rule: " + ruleEntity.getId());
@@ -82,5 +94,19 @@ public class RecommendationService {
         }
 
         return new UserRecommendationResponse(userId, recommendations);
+    }
+
+    private void incrementRuleStats(UUID ruleId) {
+        Optional<RuleStats> existing = ruleStatsRepository.findByRuleId(ruleId);
+        if (existing.isPresent()) {
+            ruleStatsRepository.incrementCount(ruleId);
+        } else {
+            RuleEntity rule = ruleRepository.findById(ruleId).orElse(null);
+            if (rule != null) {
+                RuleStats newStats = new RuleStats(rule);
+                newStats.setCount(1);
+                ruleStatsRepository.save(newStats);
+            }
+        }
     }
 }
