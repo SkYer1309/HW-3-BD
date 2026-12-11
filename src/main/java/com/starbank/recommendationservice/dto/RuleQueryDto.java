@@ -1,7 +1,10 @@
 package com.starbank.recommendationservice.dto;
 
 import java.util.List;
-
+/**
+ * DTO для представления условия правила.
+ * Содержит query (тип условия), arguments и negate.
+ */
 public class RuleQueryDto {
     private String query;
     private List<String> arguments;

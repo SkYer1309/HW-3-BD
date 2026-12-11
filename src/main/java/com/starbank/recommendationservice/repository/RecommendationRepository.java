@@ -10,7 +10,10 @@ import java.util.UUID;
 
 @Repository
 public class RecommendationRepository {
-
+    /**
+     * Репозиторий для работы с базой данных H2.
+     * Содержит методы для получения метрик пользователей и поиска по имени/username.
+     */
     private final JdbcTemplate jdbcTemplate;
 
     public RecommendationRepository(@Qualifier("jdbcTemplate") JdbcTemplate jdbcTemplate) {

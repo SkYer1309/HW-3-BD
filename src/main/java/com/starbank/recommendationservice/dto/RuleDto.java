@@ -5,7 +5,10 @@ import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.fasterxml.jackson.databind.annotation.JsonNaming;
 import java.util.List;
 import java.util.UUID;
-
+/**
+ * DTO для передачи данных правила рекомендации.
+ * Содержит id, productName, productId, productText и список условий rule.
+ */
 @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 public class RuleDto {
     private UUID id;
